@@ -1,0 +1,28 @@
+{% extends 'gestion/base.html' %}
+
+{% block content %}
+
+<h2>🔴 Fin de journée</h2>
+
+<form method="post">
+{% csrf_token %}
+
+<div class="card">
+<label>💰 Caisse réelle</label>
+<input type="number" name="caisse" required>
+</div>
+
+<div class="grid">
+{% for p in produits %}
+<div class="card">
+<h3>{{ p.nom }}</h3>
+<input type="number" name="p_{{ p.id }}" value="{{ p.stock }}">
+</div>
+{% endfor %}
+</div>
+
+<button class="btn btn-success">Valider</button>
+
+</form>
+
+{% endblock %}

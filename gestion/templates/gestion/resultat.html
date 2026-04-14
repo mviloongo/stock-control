@@ -1,0 +1,56 @@
+{% extends 'gestion/base.html' %}
+
+{% block content %}
+
+<h2>📊 Résultat journée</h2>
+
+<div class="card" style="margin-bottom:20px;">
+    <h3>💰 Caisse réelle : {{ caisse_reelle }}</h3>
+    <h3>📊 Attendu : {{ total_attendu }}</h3>
+
+    {% if ecart > 0 %}
+        <h3 style="color:green;">✔ Gain +{{ ecart }}</h3>
+    {% elif ecart < 0 %}
+        <h3 style="color:red;">⚠ Perte {{ ecart }}</h3>
+    {% else %}
+        <h3>✔ Équilibré</h3>
+    {% endif %}
+</div>
+
+<table style="
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+">
+
+<tr style="background:#1e293b;color:white;">
+    <th style="padding:12px;text-align:left;">Produit</th>
+    <th style="padding:12px;text-align:right;">Ventes</th>
+    <th style="padding:12px;text-align:right;">Montant</th>
+    <th style="padding:12px;text-align:right;">Stock final</th>
+</tr>
+
+{% for r in resultats %}
+<tr style="border-bottom:1px solid #eee;">
+    <td style="padding:12px;">{{ r.nom }}</td>
+
+    <td style="padding:12px;text-align:right;font-weight:bold;">
+        {{ r.ventes }}
+    </td>
+
+    <td style="padding:12px;text-align:right;font-weight:bold;color:#2563eb;">
+        {{ r.montant }} F
+    </td>
+
+    <td style="padding:12px;text-align:right;">
+        {{ r.stock_fin }}
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

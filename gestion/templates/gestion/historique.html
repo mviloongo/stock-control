@@ -1,0 +1,116 @@
+{% extends 'gestion/base.html' %}
+
+{% block content %}
+
+<h2>📜 Historique des mouvements</h2>
+
+<!-- ================= FILTRES ================= -->
+<form method="get" style="
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:15px;
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+">
+
+    <input type="date" name="debut" style="
+        padding:10px;
+        border-radius:8px;
+        border:1px solid #ddd;
+    ">
+
+    <input type="date" name="fin" style="
+        padding:10px;
+        border-radius:8px;
+        border:1px solid #ddd;
+    ">
+
+    <button class="btn btn-primary">
+        🔍 Filtrer
+    </button>
+
+    <a href="{% url 'historique' %}" class="btn btn-dark">
+        🔄 Reset
+    </a>
+
+</form>
+
+<!-- ================= TABLE ================= -->
+<table style="
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+">
+
+<tr style="background:#1e293b;color:white;">
+    <th style="padding:12px;text-align:left;">Date</th>
+    <th style="padding:12px;text-align:left;">Produit</th>
+    <th style="padding:12px;text-align:center;">Type</th>
+    <th style="padding:12px;text-align:right;">Quantité</th>
+</tr>
+
+{% for m in mouvements %}
+<tr style="border-bottom:1px solid #eee;">
+
+    <td style="padding:12px;">
+        {{ m.date|date:"d/m/Y H:i" }}
+    </td>
+
+    <td style="padding:12px;">
+        {{ m.produit.nom }}
+    </td>
+
+    <td style="padding:12px;text-align:center;">
+
+        {% if m.type == "entree" %}
+            <span style="
+                background:#16a34a;
+                color:white;
+                padding:5px 10px;
+                border-radius:20px;
+                font-size:12px;
+            ">
+                ➕ Entrée
+            </span>
+
+        {% elif m.type == "sortie" %}
+            <span style="
+                background:#dc2626;
+                color:white;
+                padding:5px 10px;
+                border-radius:20px;
+                font-size:12px;
+            ">
+                ➖ Sortie
+            </span>
+
+        {% else %}
+            <span style="
+                background:#2563eb;
+                color:white;
+                padding:5px 10px;
+                border-radius:20px;
+                font-size:12px;
+            ">
+                📦 Inventaire
+            </span>
+        {% endif %}
+
+    </td>
+
+    <td style="padding:12px;text-align:right;font-weight:bold;">
+        {{ m.quantite }}
+    </td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

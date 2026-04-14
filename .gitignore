@@ -1,0 +1,24 @@
+# Environnement virtuel
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Base de données
+db.sqlite3
+
+# Fichiers système
+.DS_Store
+
+# Logs
+*.log
+
+# Fichiers sensibles
+.env
+
+# Static collecté (optionnel)
+staticfiles/
+
+# Migrations compilées
+*.pyo
